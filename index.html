@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pétalos & Arte - Arreglos Florales</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --fondo-suave: #fff5f6;
+            --rosa-barra: #f7c8d0;
+            --rosa-seccion: #fde8ec;
+            --rosa-rojo-suave: #d65a6c;
+            --rosa-rojo-oscuro: #b33f52;
+            --texto-principal: #4a2c32;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fondo-suave);
+            padding-top: 56px;
+            color: var(--texto-principal);
+        }
+
+        .navbar-custom {
+            background-color: var(--rosa-barra);
+        }
+
+        .texto-suave {
+            color: var(--rosa-rojo-oscuro);
+        }
+
+        .etiqueta-suave {
+            background-color: #f9cbd2;
+            color: var(--rosa-rojo-oscuro);
+            font-weight: 600;
+        }
+
+        .btn-suave {
+            background-color: var(--rosa-rojo-suave);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-suave:hover {
+            background-color: var(--rosa-rojo-oscuro);
+            color: #fff;
+        }
+
+        .btn-outline-suave {
+            color: var(--rosa-rojo-oscuro);
+            border: 1px solid var(--rosa-rojo-suave);
+            background-color: transparent;
+        }
+
+        .btn-outline-suave:hover {
+            background-color: var(--rosa-rojo-suave);
+            color: #fff;
+        }
+
+        /* Carrusel con altura fija y texto centrado sin encimarse */
+        #carouselFlores .carousel-item {
+            height: 70vh;
+            min-height: 360px;
+            position: relative;
+        }
+
+        #carouselFlores .carousel-item img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .texto-carrusel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            bottom: auto;
+            right: auto;
+            width: 85%;
+            max-width: 620px;
+            background: rgba(110, 32, 46, 0.62);
+            border-radius: 16px;
+            padding: 22px 30px;
+        }
+
+        /* Fotos reales de Nosotros y Catálogo */
+        .img-taller {
+            height: 320px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            background-color: #ffe3e8;
+        }
+
+        .card-img-top {
+            height: 215px;
+            object-fit: cover;
+            background-color: #ffe3e8;
+        }
+
+        .seccion-rosada {
+            background-color: var(--rosa-seccion);
+        }
+
+        .icono-servicio {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #f9cbd2;
+            color: var(--rosa-rojo-oscuro);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background-color: var(--rosa-barra);
+            color: var(--texto-principal);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold texto-suave" href="#inicio">
+                <i class="bi bi-flower1 me-2 align-middle"></i>Pétalos & Arte
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuFlores">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuFlores">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio"><i class="bi bi-house-heart-fill me-1"></i>Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros"><i class="bi bi-people-fill me-1"></i>Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicios"><i class="bi bi-stars me-1"></i>Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#catalogo"><i class="bi bi-bag-heart-fill me-1"></i>Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pedidos"><i class="bi bi-table me-1"></i>Pedidos</a>
+                    </li>
+                </ul>
+                <button type="button" class="btn btn-suave btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#ModalRegistrarProducto">
+                    <i class="bi bi-plus-circle me-1"></i>Nuevo Arreglo
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="inicio">
+        <div id="carouselFlores" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.src='https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80'"
+                         alt="Ramo de flores frescas">
+                    <div class="carousel-caption texto-carrusel">
+                        <h2>Arreglos que Enamoran</h2>
+                        <p>Flores frescas combinadas con cariño en tonos rosa y coral suave.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.src='https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=1200&q=80'"
+                         alt="Arreglo floral en tonos suaves">
+                    <div class="carousel-caption texto-carrusel">
+                        <h2>Detalles con Estilo</h2>
+                        <p>Ramos y cajas pensados para cumpleaños, aniversarios y sorpresas.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.src='https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1200&q=80'"
+                         alt="Flores para regalos especiales">
+                    <div class="carousel-caption texto-carrusel">
+                        <h2>Entregas con Dedicatoria</h2>
+                        <p>Acompañamos cada arreglo con un mensaje especial para esa persona.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselFlores" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselFlores" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <section id="nosotros" class="container py-5">
+        <div class="row align-items-center g-4">
+            <div class="col-12 col-md-6">
+                <img src="https://images.unsplash.com/photo-1487530811168-8805518801c5?auto=format&fit=crop&w=900&q=80"
+                     onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80'"
+                     class="img-taller shadow-sm"
+                     alt="Arreglo floral artesanal">
+            </div>
+            <div class="col-12 col-md-6">
+                <span class="badge etiqueta-suave px-3 py-2 rounded-pill mb-2">Sobre Nosotros</span>
+                <h2 class="texto-suave fw-bold mb-3">Creamos recuerdos llenos de color</h2>
+                <p class="text-muted">
+                    En <strong>Pétalos & Arte</strong> creemos que cada flor cuenta una historia. Seleccionamos flores frescas y cuidamos cada detalle de la envoltura para que tu regalo llegue bonito y lleno de buena energía.
+                </p>
+                <div class="row text-center mt-4 g-2">
+                    <div class="col-4">
+                        <div class="p-3 rounded bg-white shadow-sm">
+                            <h4 class="texto-suave fw-bold mb-0">+500</h4>
+                            <small class="text-muted">Pedidos felices</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 rounded bg-white shadow-sm">
+                            <h4 class="texto-suave fw-bold mb-0">100%</h4>
+                            <small class="text-muted">Flores frescas</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 rounded bg-white shadow-sm">
+                            <h4 class="texto-suave fw-bold mb-0">24h</h4>
+                            <small class="text-muted">Atención rápida</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="seccion-rosada py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="texto-suave fw-bold">Nuestros Servicios</h2>
+                <p class="text-muted">Todo lo que preparamos para hacer tu detalle aún más especial</p>
+            </div>
+
+            <div class="row g-4 text-center">
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4">
+                        <div class="icono-servicio mx-auto"><i class="bi bi-flower2"></i></div>
+                        <h5 class="fw-bold">Ramos Personalizados</h5>
+                        <p class="text-muted small mb-0">Elegimos tonos, flores y envoltura según la ocasión: cumpleaños, aniversario o agradecimientos.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4">
+                        <div class="icono-servicio mx-auto"><i class="bi bi-envelope-heart"></i></div>
+                        <h5 class="fw-bold">Tarjeta con Dedicatoria</h5>
+                        <p class="text-muted small mb-0">Incluimos tu mensaje escrito con cariño para acompañar el arreglo floral.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4">
+                        <div class="icono-servicio mx-auto"><i class="bi bi-truck"></i></div>
+                        <h5 class="fw-bold">Entrega a Domicilio</h5>
+                        <p class="text-muted small mb-0">Coordinamos el envío para que el arreglo llegue en buen estado y en el momento indicado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo" class="container py-5">
+        <div class="text-center mb-4">
+            <h2 class="texto-suave fw-bold">Catálogo de Arreglos Florales</h2>
+            <p class="text-muted">Selecciona un arreglo para agregarlo a tu lista de pedidos</p>
+        </div>
+
+        <div id="contenedor-catalogo" class="row g-4"></div>
+    </section>
+
+    <section id="pedidos" class="seccion-rosada py-5">
+        <div class="container">
+            <h3 class="texto-suave fw-bold mb-3">Detalle de Pedidos</h3>
+
+            <div class="table-responsive">
+                <table class="table table-warning table-hover align-middle shadow-sm bg-white">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Arreglo Floral</th>
+                            <th>Precio (S/)</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla"></tbody>
+                </table>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center bg-white p-3 rounded shadow-sm mt-3 gap-2">
+                <h5 class="mb-0">Total a pagar: <span class="texto-suave fw-bold">S/ <span id="total-pedido">0</span></span></h5>
+                <button type="button" class="btn btn-suave" onclick="finalizarPedido()">
+                    <i class="bi bi-check-circle me-1"></i>Confirmar Pedido
+                </button>
+            </div>
+
+            <div class="card p-4 shadow-sm border-0 mt-4">
+                <h5 class="texto-suave fw-bold mb-3">Datos de Entrega y Tarjeta</h5>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Nombre del cliente</label>
+                        <input type="text" id="input-cliente" class="form-control" placeholder="Ej. Lucía Mendoza">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Dedicatoria para la tarjeta</label>
+                        <input type="text" id="input-dedicatoria" class="form-control" placeholder="Ej. ¡Feliz cumpleaños!">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="ModalRegistrarProducto" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header navbar-custom">
+                    <h5 class="modal-title fw-bold texto-suave">Registrar Nuevo Arreglo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre del arreglo</label>
+                        <input type="text" id="nuevo-nombre" class="form-control" placeholder="Ej. Ramo Rosas Coral">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Precio (S/)</label>
+                        <input type="number" id="nuevo-precio" class="form-control" placeholder="Ej. 75">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-suave" onclick="guardarNuevoArreglo()">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4">
+        <p class="mb-1 fw-bold">🌸 Pétalos & Arte</p>
+        <small>Arreglos florales artesanales hechos con cariño para regalar momentos especiales</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
