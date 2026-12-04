@@ -26,6 +26,7 @@ let contadorFilas = 1;
 
 function mostrarCatalogo() {
     const contenedor = document.getElementById("contenedor-catalogo");
+    if (!contenedor) return;
     contenedor.innerHTML = "";
 
     for (const flor of catalogoFlores) {
